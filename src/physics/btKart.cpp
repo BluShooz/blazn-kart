@@ -499,7 +499,7 @@ void btKart::updateVehicle( btScalar step )
         m_chassisBody->applyCentralImpulse(downwards_impulse);
     }
 
-    // Apply additional impulse set by supertuxkart
+    // Apply additional impulse set by blaznkart
     // --------------------------------------------
     if(m_ticks_additional_impulse>0)
     {
@@ -509,7 +509,7 @@ void btKart::updateVehicle( btScalar step )
         m_ticks_additional_impulse--;
     }
 
-    // Apply additional rotation set by supertuxkart
+    // Apply additional rotation set by blaznkart
     // ---------------------------------------------
     if(m_ticks_additional_rotation>0)
     {

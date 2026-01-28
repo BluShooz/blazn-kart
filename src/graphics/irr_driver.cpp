@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2009-2015 Joerg Henrichs
 //
 //  This program is free software; you can redistribute it and/or
@@ -862,8 +862,8 @@ begin:
     // Only change video driver settings if we are showing graphics
     if (!GUIEngine::isNoGraphics())
     {
-        m_device->setWindowClass("SuperTuxKart");
-        m_device->setWindowCaption(L"SuperTuxKart");
+        m_device->setWindowClass("Blazn Kart");
+        m_device->setWindowCaption(L"Blazn Kart");
         m_device->getVideoDriver()
             ->setTextureCreationFlag(video::ETCF_CREATE_MIP_MAPS, true);
         m_device->getVideoDriver()
@@ -2365,7 +2365,7 @@ void IrrDriver::setRecording(bool val)
 #else
     Log::error("Recorder", "Recording unavailable, STK was compiled without "
                "recording support.  Please re-compile STK with libopenglrecorder "
-               "to enable recording.  If you got SuperTuxKart from your distribution's "
+               "to enable recording.  If you got Blazn Kart from your distribution's "
                "repositories, please use the official binaries, or contact your "
                "distributions's package mantainers.");
 #endif

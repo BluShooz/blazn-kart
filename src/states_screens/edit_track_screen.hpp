@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2014-2015 Marc Coll
 //
 //  This program is free software; you can redistribute it and/or

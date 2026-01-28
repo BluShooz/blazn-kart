@@ -1,6 +1,6 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
-//  Copyright (C) 2006-2015 SuperTuxKart-Team
+//  Blazn Kart - a fun racing game with go-kart
+//  Copyright (C) 2006-2015 Blazn Kart-Team
 //  Modelled after Supertux's configfile.h
 //
 //  This program is free software; you can redistribute it and/or
@@ -871,8 +871,8 @@ namespace UserConfigParams
         "(ipv4 only) with port", {{ "stun-server", "address", "ping" }},
             {
                  { "stunv4.linuxreviews.org:3478", 0u },
-                 { "stunv4.7.supertuxkart.net:3478", 0u },
-                 { "stunv4.8.supertuxkart.net:3478", 0u }
+                 { "stunv4.7.blaznkart.net:3478", 0u },
+                 { "stunv4.8.blaznkart.net:3478", 0u }
              }
          ));
 
@@ -882,7 +882,7 @@ namespace UserConfigParams
         "(including ipv6) with port", {{ "stun-server", "address", "ping" }},
             {
                  { "stun.linuxreviews.org:3478", 0u },
-                 { "stun.supertuxkart.net:3478", 0u },
+                 { "stun.blaznkart.net:3478", 0u },
                  { "stun.stunprotocol.org:3478", 0u }
              }
          ));

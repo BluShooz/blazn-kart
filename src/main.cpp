@@ -1,6 +1,6 @@
 
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2004-2015 Steve Baker <sjbaker1@airmail.net>
 //  Copyright (C) 2011-2015 Joerg Henrichs, Marianne Gagnon
 //
@@ -20,9 +20,9 @@
 
 
 /**
- * \mainpage SuperTuxKart developer documentation
+ * \mainpage Blazn Kart developer documentation
  *
- * This document contains the developer documentation for SuperTuxKart,
+ * This document contains the developer documentation for Blazn Kart,
  * including the list of modules, the list of classes, the API reference,
  * and some pages that describe in more depth some parts of the code/engine.
  *
@@ -98,7 +98,7 @@
    This module handles the challenge system, which locks features (tracks, karts
    modes, etc.) until the user completes some task.
  \li \ref config :
-   This module handles the user configuration, the supertuxkart configuration
+   This module handles the user configuration, the blaznkart configuration
    file (which contains options usually not edited by the player) and the input
    configuration file.
  \li \ref font :
@@ -296,7 +296,7 @@ extern "C" {
 
 #include <IrrlichtDevice.h>
 
-static void cleanSuperTuxKart();
+static void cleanBlazn Kart();
 static void cleanUserConfig();
 void runUnitTests();
 
@@ -575,7 +575,7 @@ void cmdLineHelp()
 {
     fprintf(stdout,
     "Usage: %s [OPTIONS]\n\n"
-    "Run SuperTuxKart, a go-kart racing game that features "
+    "Run Blazn Kart, a go-kart racing game that features "
     "Tux and friends.\n\n"
     "Options:\n"
     "  -N,  --no-start-screen  Immediately start race without showing a "
@@ -613,7 +613,7 @@ void cmdLineHelp()
     "  -f,  --fullscreen       Use fullscreen display.\n"
     "  -w,  --windowed         Use windowed display (default).\n"
     "  -s,  --screensize=WxH   Set the display size (e.g. 320x200).\n"
-    "  -v,  --version          Print version of SuperTuxKart.\n"
+    "  -v,  --version          Print version of Blazn Kart.\n"
     "       --trackdir=DIR     A directory from which additional tracks are "
                               "loaded.\n"
     "       --seed=n           Seed for random number generation to provide reproducible behavior.\n"
@@ -747,8 +747,8 @@ void cmdLineHelp()
     "                                      fullscreen window, eg. HDMI-0\n"
 #endif
     "\n"
-    "You can visit SuperTuxKart's homepage at "
-    "https://supertuxkart.net\n\n",
+    "You can visit Blazn Kart's homepage at "
+    "https://blaznkart.net\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdLineHelp
@@ -757,7 +757,7 @@ void cmdDebugHelp()
 {
     fprintf(stdout,
     "Usage: %s [OPTIONS]\n\n"
-    "Run SuperTuxKart, a go-kart racing game that features "
+    "Run Blazn Kart, a go-kart racing game that features "
     "Tux and friends.\n\n"
     "Debug options (some work only if artist debug mode is enabled):\n"
     "       --debug=s                   s=all Log everything, s=addons Log addons management,\n"
@@ -792,8 +792,8 @@ void cmdDebugHelp()
     "                                   debugging client/server item management.\n"
     "       --network-item-debugging    Print item handling debug information.\n"
     "\n"
-    "You can visit SuperTuxKart's homepage at "
-    "https://supertuxkart.net\n\n",
+    "You can visit Blazn Kart's homepage at "
+    "https://blaznkart.net\n\n",
     CommandLine::getExecName().c_str()
     );
 }   // cmdDebugHelp
@@ -822,7 +822,7 @@ int handleCmdLineOutputModifier()
     if(CommandLine::has("--version") || CommandLine::has("-v"))
     {
         Log::info("main", "==============================");
-        Log::info("main", "SuperTuxKart, %s.", STK_VERSION ) ;
+        Log::info("main", "Blazn Kart, %s.", STK_VERSION ) ;
         Log::info("main", "==============================");
         cleanUserConfig();
         exit(0);
@@ -1206,8 +1206,8 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
     {
         if (!PlayerManager::getCurrentPlayer())
         {
-            Log::error("Main", "Run supertuxkart with --init-user");
-            cleanSuperTuxKart();
+            Log::error("Main", "Run blaznkart with --init-user");
+            cleanBlazn Kart();
             return false;
         }
         irr::core::stringw s;
@@ -1222,7 +1222,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
                 Log::error("Main",
                     "Timed out trying login, check login info or connection "
                     "to stk addons.");
-                cleanSuperTuxKart();
+                cleanBlazn Kart();
                 return false;
             }
         }
@@ -1234,7 +1234,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
     if (init_user)
     {
         Log::info("Main", "Done saving user, leaving");
-        cleanSuperTuxKart();
+        cleanBlazn Kart();
         return false;
     }
 
@@ -1485,7 +1485,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
                     Log::error("Main",
                         "Timed out trying to login saved session, check "
                         "connection to stk addons or rerun --init-user.");
-                    cleanSuperTuxKart();
+                    cleanBlazn Kart();
                     return false;
                 }
             }
@@ -1530,7 +1530,7 @@ int handleCmdLine(bool has_server_config, bool has_parent_process)
         if (server_addr.getIP() == 0 && !server_addr.isIPv6())
         {
             Log::error("Main", "Invalid server address: %s", addr.c_str());
-            cleanSuperTuxKart();
+            cleanBlazn Kart();
             return false;
         }
         SocketAddress ipv4_addr = server_addr;
@@ -2135,9 +2135,9 @@ void askForInternetPermission()
     };   // ConfirmServer
 
     MessageDialog *dialog =
-    new MessageDialog(_("SuperTuxKart may connect to a server "
+    new MessageDialog(_("Blazn Kart may connect to a server "
         "to download add-ons and notify you of updates.") + L"\n\n"
-        + _("Please read our privacy policy at %s.", "https://supertuxkart.net/Privacy")
+        + _("Please read our privacy policy at %s.", "https://blaznkart.net/Privacy")
         + L"\n\n" + _("Would you like this feature to be enabled? (To change this setting "
         "at a later time, go to options, select tab "
         "'General', and edit \"Connect to the Internet\")."),
@@ -2524,7 +2524,7 @@ int main(int argc, char *argv[])
                     #endif
                     MessageDialog *dialog = new MessageDialog(_(
                         "Your graphics driver appears to be very old. Please "
-                        "check if an update is available. SuperTuxKart "
+                        "check if an update is available. Blazn Kart "
                         "recommends a driver supporting %s or better. The game "
                         "will likely still run, but in a reduced-graphics mode.",
                         version),
@@ -2659,7 +2659,7 @@ int main(int argc, char *argv[])
     {
         Log::flushBuffers();
         Log::error("main", "Exception caught : %s.",e.what());
-        Log::error("main", "Aborting SuperTuxKart.");
+        Log::error("main", "Aborting Blazn Kart.");
         Log::flushBuffers();
     }
 
@@ -2683,7 +2683,7 @@ int main(int argc, char *argv[])
         STKHost::get()->shutdown();
     ClientLobby::destroyBackgroundDownload();
 
-    cleanSuperTuxKart();
+    cleanBlazn Kart();
     NetworkConfig::destroy();
 
     RichPresenceNS::RichPresence::destroy();
@@ -2738,7 +2738,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 //=============================================================================
 /** Frees all manager and their associated memory.
  */
-static void cleanSuperTuxKart()
+static void cleanBlazn Kart()
 {
 
     delete main_loop;
@@ -2842,7 +2842,7 @@ static void cleanSuperTuxKart()
 
     StateManager::deallocate();
     GUIEngine::EventHandler::deallocate();
-}   // cleanSuperTuxKart
+}   // cleanBlazn Kart
 
 //=============================================================================
 /**

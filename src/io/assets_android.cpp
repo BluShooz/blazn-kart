@@ -1,5 +1,5 @@
-//  SuperTuxKart - a fun racing game with go-kart
-//  Copyright (C) 2014-2015 SuperTuxKart-Team
+//  Blazn Kart - a fun racing game with go-kart
+//  Copyright (C) 2014-2015 Blazn Kart-Team
 //
 //  This program is free software; you can redistribute it and/or
 //  modify it under the terms of the GNU General Public License
@@ -50,7 +50,7 @@ void AssetsAndroid::init()
         return;
 
     bool needs_extract_data = false;
-    const std::string version = std::string("supertuxkart.") + STK_VERSION;
+    const std::string version = std::string("blaznkart.") + STK_VERSION;
 
     // Add some paths to check
     std::vector<std::string> paths;
@@ -108,8 +108,8 @@ void AssetsAndroid::init()
             break;
         }
         
-        // Stk is an alias of supertuxkart for compatibility with older version.
-        if (app_dir_name == "supertuxkart" && 
+        // Stk is an alias of blaznkart for compatibility with older version.
+        if (app_dir_name == "blaznkart" && 
             m_file_manager->fileExists(path + "/stk/data/" + version))
         {
             m_stk_dir = path + "/stk";
@@ -140,8 +140,8 @@ void AssetsAndroid::init()
                 break;
             }
     
-            // Stk is an alias of supertuxkart for compatibility with older version.
-            if (app_dir_name == "supertuxkart" && 
+            // Stk is an alias of blaznkart for compatibility with older version.
+            if (app_dir_name == "blaznkart" && 
                 m_file_manager->fileExists(path + "/stk/.extracted"))
             {
                 m_stk_dir = path + "/stk";
@@ -196,7 +196,7 @@ void AssetsAndroid::init()
     // We can't continue if STK dir has not been found
     if (m_stk_dir.size() == 0)
     {
-        Log::fatal("AssetsAndroid", "Fatal error: Couldn't find Supertuxkart "
+        Log::fatal("AssetsAndroid", "Fatal error: Couldn't find Blaznkart "
                    "data directory");
     }
 

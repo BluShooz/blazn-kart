@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2011-2015 Joerg Henrichs
 //
 //  This program is free software; you can redistribute it and/or
@@ -350,7 +350,7 @@ void NewsManager::updateNews(const XMLNode *xml, const std::string &filename)
         // a new read on the next start, instead of waiting
         // for some time).
         file_manager->removeFile(filename);
-        NewsMessage n(_("Failed to connect to the SuperTuxKart add-ons server."), -1);
+        NewsMessage n(_("Failed to connect to the Blazn Kart add-ons server."), -1);
 
         for (int type = 0; type < NTYPE_COUNT; type++)
         {

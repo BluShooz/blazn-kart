@@ -1,5 +1,5 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2006,-2015 2007, 2008 Joerg Henrichs
 //
 //  This program is free software; you can redistribute it and/or
@@ -75,7 +75,7 @@ extern "C" {
 Translations* translations = NULL;
 
 #ifdef LINUX // m_debug
-#define PACKAGE "supertuxkart"
+#define PACKAGE "blaznkart"
 #endif
 
 #ifndef SERVER_ONLY

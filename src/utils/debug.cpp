@@ -1,5 +1,5 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2013-2015 Lionel Fuentes
 //
 //  This program is free software; you can redistribute it and/or
@@ -1389,7 +1389,7 @@ bool onEvent(const SEvent &event)
             sub->addItem(L"Recording unavailable, STK was compiled without\n"
                           "recording support.  Please re-compile STK with\n"
                           "libopenglrecorder to enable recording.  If you got\n"
-                          "SuperTuxKart from your distribution's repositories,\n"
+                          "Blazn Kart from your distribution's repositories,\n"
                           "please use the official binaries, or contact your\n"
                           "distributions's package mantainer.");
 #endif

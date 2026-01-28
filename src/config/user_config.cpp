@@ -1,6 +1,6 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
-//  Copyright (C) 2006-2016 SuperTuxKart-Team
+//  Blazn Kart - a fun racing game with go-kart
+//  Copyright (C) 2006-2016 Blazn Kart-Team
 //  Modeled after Supertux's configfile.cpp
 //
 //  This program is free software; you can redistribute it and/or

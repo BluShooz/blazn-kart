@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2009-2015 Marianne Gagnon
 //            (C) 2014-2015 Joerg Henrichs
 //

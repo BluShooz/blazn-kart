@@ -1,5 +1,5 @@
-//  SuperTuxKart - a fun racing game with go-kart
-//  Copyright (C) 2025 Alayan & SuperTuxKart team
+//  Blazn Kart - a fun racing game with go-kart
+//  Copyright (C) 2025 Alayan & Blazn Kart team
 //
 //  This program is free software; you can redistribute it and/or
 //  modify it under the terms of the GNU General Public License

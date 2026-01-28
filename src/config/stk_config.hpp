@@ -1,5 +1,5 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2006-2015 Joerg Henrichs
 //
 //  This program is free software; you can redistribute it and/or
@@ -21,7 +21,7 @@
 
 /**
  * \defgroup config
- * This module handles the user configuration, the supertuxkart configuration
+ * This module handles the user configuration, the blaznkart configuration
  * file (which contains options usually not edited by the player) and the input
  * configuration file.
  */

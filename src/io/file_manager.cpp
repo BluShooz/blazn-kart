@@ -1,5 +1,5 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2004-2015 Steve Baker <sjbaker1@airmail.net>
 //  Copyright (C) 2008-2015 Steve Baker, Joerg Henrichs
 //
@@ -103,7 +103,7 @@ bool macSetBundlePathIfRelevant(std::string& data_dir)
     CFRelease(main_bundle_URL);
     CFRelease(cf_string_ref);
 
-    // IOS version of stk store data folder directly inside supertuxkart.app
+    // IOS version of stk store data folder directly inside blaznkart.app
     std::string contents = std::string(path) + "/";
 #ifndef IOS_STK
     contents += std::string("Contents");
@@ -169,7 +169,7 @@ FileManager::FileManager()
     // This is esp. useful for Visual Studio, since it's not necessary
     // to define the working directory when debugging, it works automatically.
     std::string root_dir;
-    const std::string version = std::string("supertuxkart.") + STK_VERSION;
+    const std::string version = std::string("blaznkart.") + STK_VERSION;
     if (fileExists(CommandLine::getExecName()))
     {
         exe_path = StringUtils::getPath(CommandLine::getExecName());
@@ -196,7 +196,7 @@ FileManager::FileManager()
     // Test for old style build environment, with executable in root of stk
     else if(fileExists(exe_path+"data/"+version))
         root_dir = (exe_path+"data/").c_str();
-    // Check for windows cmake style: bld/Debug/bin/supertuxkart.exe
+    // Check for windows cmake style: bld/Debug/bin/blaznkart.exe
     else if (fileExists(exe_path + "../../../data/"+version))
         root_dir = exe_path + "../../../data/";
     else if (fileExists(exe_path + "../data/"+version))
@@ -209,7 +209,7 @@ FileManager::FileManager()
 #ifdef SUPERTUXKART_DATADIR
         root_dir = SUPERTUXKART_DATADIR"/data/";
 #else
-        root_dir = "/usr/local/share/games/supertuxkart/";
+        root_dir = "/usr/local/share/games/blaznkart/";
 #endif
     }
 
@@ -230,7 +230,7 @@ FileManager::FileManager()
 #ifdef MOBILE_STK
     m_stk_assets_download_dir = getenv("HOME");
 #ifdef IOS_STK
-    m_stk_assets_download_dir += "/Library/Application Support/SuperTuxKart/stk-assets/";
+    m_stk_assets_download_dir += "/Library/Application Support/Blazn Kart/stk-assets/";
 #elif defined (ANDROID)
     m_stk_assets_download_dir += "/stk-assets/";
 #else
@@ -246,9 +246,9 @@ FileManager::FileManager()
     {
         assets_dir = root_dir + "../../stk-assets";
     }
-    else if (fileExists(root_dir + "../../supertuxkart-assets"))
+    else if (fileExists(root_dir + "../../blaznkart-assets"))
     {
-        assets_dir = root_dir + "../../supertuxkart-assets";
+        assets_dir = root_dir + "../../blaznkart-assets";
     }
     else if (getenv("SUPERTUXKART_ROOT_PATH") != NULL)
     {
@@ -1000,7 +1000,7 @@ void FileManager::checkAndCreateConfigDir()
         else
             m_user_config_dir = ".";
 
-        m_user_config_dir += "/supertuxkart";
+        m_user_config_dir += "/blaznkart";
 
 #elif defined(__APPLE__)
 
@@ -1017,7 +1017,7 @@ void FileManager::checkAndCreateConfigDir()
             m_user_config_dir = "";
         }
         m_user_config_dir += "/Library/Application Support/";
-        const std::string CONFIGDIR("SuperTuxKart");
+        const std::string CONFIGDIR("Blazn Kart");
         m_user_config_dir += CONFIGDIR;
 
 #elif defined(__HAIKU__)
@@ -1032,7 +1032,7 @@ void FileManager::checkAndCreateConfigDir()
             m_user_config_dir = getenv("HOME");
             m_user_config_dir += "/config/settings";
         }
-        m_user_config_dir += "/SuperTuxKart";
+        m_user_config_dir += "/Blazn Kart";
 
 #else
 
@@ -1065,7 +1065,7 @@ void FileManager::checkAndCreateConfigDir()
                 m_user_config_dir = getenv("HOME");
             }
         }
-        m_user_config_dir += "/supertuxkart";
+        m_user_config_dir += "/blaznkart";
 
 #endif
 
@@ -1103,11 +1103,11 @@ void FileManager::checkAndCreateAddonsDir()
     m_addons_dir  = m_user_config_dir+"addons/";
 #elif defined(__APPLE__)
     m_addons_dir  = getenv("HOME");
-    m_addons_dir += "/Library/Application Support/SuperTuxKart/Addons/";
+    m_addons_dir += "/Library/Application Support/Blazn Kart/Addons/";
 #elif defined(__HAIKU__)
     m_addons_dir  = m_user_config_dir+"addons/";
 #else
-    m_addons_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "supertuxkart",
+    m_addons_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "blaznkart",
                                           ".local/share", ".stkaddons");
     m_addons_dir += "addons/";
 #endif
@@ -1142,9 +1142,9 @@ void FileManager::checkAndCreateScreenshotDir()
     m_screenshot_dir  = m_user_config_dir+"screenshots/";
 #elif defined(__APPLE__)
     m_screenshot_dir  = getenv("HOME");
-    m_screenshot_dir += "/Library/Application Support/SuperTuxKart/Screenshots/";
+    m_screenshot_dir += "/Library/Application Support/Blazn Kart/Screenshots/";
 #else
-    m_screenshot_dir  = checkAndCreateLinuxDir("XDG_DATA_HOME", "supertuxkart",
+    m_screenshot_dir  = checkAndCreateLinuxDir("XDG_DATA_HOME", "blaznkart",
                                           ".local/share", ".stkscreenshots");
     m_screenshot_dir += "screenshots/";
 #endif
@@ -1168,10 +1168,10 @@ void FileManager::checkAndCreateReplayDir()
     m_replay_dir = m_user_config_dir + "replay/";
 #elif defined(__APPLE__)
     m_replay_dir  = getenv("HOME");
-    m_replay_dir += "/Library/Application Support/SuperTuxKart/replay/";
+    m_replay_dir += "/Library/Application Support/Blazn Kart/replay/";
 #else
-    m_replay_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "supertuxkart",
-                                          ".local/share", ".supertuxkart");
+    m_replay_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "blaznkart",
+                                          ".local/share", ".blaznkart");
     m_replay_dir += "replay/";
 #endif
 
@@ -1194,9 +1194,9 @@ void FileManager::checkAndCreateCachedTexturesDir()
     m_cached_textures_dir = m_user_config_dir + "cached-textures/";
 #elif defined(__APPLE__)
     m_cached_textures_dir = getenv("HOME");
-    m_cached_textures_dir += "/Library/Application Support/SuperTuxKart/CachedTextures/";
+    m_cached_textures_dir += "/Library/Application Support/Blazn Kart/CachedTextures/";
 #else
-    m_cached_textures_dir = checkAndCreateLinuxDir("XDG_CACHE_HOME", "supertuxkart", ".cache/", ".");
+    m_cached_textures_dir = checkAndCreateLinuxDir("XDG_CACHE_HOME", "blaznkart", ".cache/", ".");
     m_cached_textures_dir += "cached-textures/";
 #endif
 
@@ -1219,10 +1219,10 @@ void FileManager::checkAndCreateGPDir()
     m_gp_dir = m_user_config_dir + "grandprix/";
 #elif defined(__APPLE__)
     m_gp_dir  = getenv("HOME");
-    m_gp_dir += "/Library/Application Support/SuperTuxKart/grandprix/";
+    m_gp_dir += "/Library/Application Support/Blazn Kart/grandprix/";
 #else
-    m_gp_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "supertuxkart",
-                                          ".local/share", ".supertuxkart");
+    m_gp_dir = checkAndCreateLinuxDir("XDG_DATA_HOME", "blaznkart",
+                                          ".local/share", ".blaznkart");
     m_gp_dir += "grandprix/";
 #endif
 

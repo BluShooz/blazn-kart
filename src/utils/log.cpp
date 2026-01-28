@@ -1,5 +1,5 @@
 //
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2013-2015 Joerg Henrichs
 //
 //  This program is free software; you can redistribute it and/or
@@ -261,7 +261,7 @@ void Log::writeLine(const char *line, int level)
             case LL_FATAL:   alp = ANDROID_LOG_FATAL;   break;
             default:         alp = ANDROID_LOG_FATAL;
             }
-            __android_log_print(alp, "SuperTuxKart", "%s", line);
+            __android_log_print(alp, "Blazn Kart", "%s", line);
 #elif defined(IOS_STK)
             CIrrDeviceiOS::debugPrint(line);
 #else
@@ -283,7 +283,7 @@ void Log::writeLine(const char *line, int level)
 #ifdef WIN32
     if (level >= LL_FATAL)
     {
-        MessageBoxA(NULL, line, "SuperTuxKart - Fatal error", MB_OK);
+        MessageBoxA(NULL, line, "Blazn Kart - Fatal error", MB_OK);
     }
 #endif
 }   // _fluhBuffers

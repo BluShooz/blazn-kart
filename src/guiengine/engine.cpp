@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2010-2015 Marianne Gagnon
 //
 //  This program is free software; you can redistribute it and/or
@@ -582,7 +582,7 @@ namespace GUIEngine
 
  \subsection Widget Widget
 
- SuperTuxKart's GUIEngine::Widget class is a wrapper for the underlying
+ Blazn Kart's GUIEngine::Widget class is a wrapper for the underlying
  irrlicht classes. This is needed for a couple reasons :
  - irrlicht widgets do not do everything we want; so many STK widgets act as
    composite widgets (create multiple irrlicht widgets and adds logic so they
@@ -656,7 +656,7 @@ namespace GUIEngine
 
  As a final note, note that the GUIEngine::Skin depends on both the irrlicht
  widget and the STK widget to render widgets properly. So adding an irrlicht
- IGUIElement without having its SuperTuxKart GUIEngine::Widget accessible
+ IGUIElement without having its Blazn Kart GUIEngine::Widget accessible
  through the current GUIEngine::Screen (or a modal dialog) may result in
  rendering glitches.
 

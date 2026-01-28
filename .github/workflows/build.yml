@@ -1,0 +1,36 @@
+name: Build Blazn Kart
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential cmake libbluetooth-dev \
+          libcurl4-gnutls-dev libfreetype6-dev libglew-dev libjpeg-dev \
+          libogg-dev libopenal-dev libpng-dev libsdl2-dev libvorbis-dev \
+          libmcpp-dev libphysfs-dev libsqlite3-dev libssl-dev libxml2-dev \
+          libvulkan-dev shaderc
+    - name: Configure and Build
+      run: |
+        mkdir build
+        cd build
+        cmake .. -DSERVER_ONLY=ON
+        make -j$(nproc)
+    - name: Create Release
+      if: github.event_name == "push" && github.ref == "refs/heads/main"
+      uses: softprops/action-gh-release@v1
+      with:
+        files: build/bin/supertuxkart
+        tag_name: v1.0.0
+        name: Blazn Kart v1.0.0
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

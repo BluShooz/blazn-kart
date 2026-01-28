@@ -1,5 +1,5 @@
-//  SuperTuxKart - a fun racing game with go-kart
-//  Copyright (C) 2016-2017 SuperTuxKart-Team
+//  Blazn Kart - a fun racing game with go-kart
+//  Copyright (C) 2016-2017 Blazn Kart-Team
 //
 //  This program is free software; you can redistribute it and/or
 //  modify it under the terms of the GNU General Public License
@@ -55,7 +55,7 @@ void registering_natives()
     };
     JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
     assert(env);
-    const char* stkactivity_class = ANDROID_PACKAGE_CLASS_NAME "/SuperTuxKartActivity";
+    const char* stkactivity_class = ANDROID_PACKAGE_CLASS_NAME "/Blazn KartActivity";
     jclass clazz = env->FindClass(stkactivity_class);
     if (clazz == NULL)
     {

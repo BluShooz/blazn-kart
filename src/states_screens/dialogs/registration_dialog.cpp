@@ -1,4 +1,4 @@
-//  SuperTuxKart - a fun racing game with go-kart
+//  Blazn Kart - a fun racing game with go-kart
 //  Copyright (C) 2013-2015 Glenn De Jonghe
 //
 //  This program is free software; you can redistribute it and/or
@@ -41,12 +41,12 @@ RegistrationDialog::RegistrationDialog() :
     LabelWidget* terms_widget = getWidget<LabelWidget>("terms");
 
     core::stringw terms = _("Please read the terms and conditions "
-        "for SuperTuxKart at '%s'. You must agree "
+        "for Blazn Kart at '%s'. You must agree "
         "to these terms in order to register an account for STK. "
         "If you have any questions or comments regarding these "
         "terms, one of the members of the development team would gladly "
         "assist you.",
-        "https://terms.supertuxkart.net");
+        "https://terms.blaznkart.net");
     terms_widget->setText(terms, false);
 
    // showRegistrationTerms();
